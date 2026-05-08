@@ -1,0 +1,45 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Gestion intelligente des courses</h1>
+      <p class="tag">Rapide • Simple • Collaboratif</p>
+    </div>
+     <div class="nav-center">
+       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+       <a routerLink="/listes" routerLinkActive="active">Listes</a>
+       <a *ngIf="auth.isAdmin()" routerLink="/produits" routerLinkActive="active">Produits</a>
+     </div>
+    <div class="actions">
+       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" (click)="toggleMenu()">☰</button>
+       <span *ngIf="auth.isLoggedIn(); else loggedout" class="user-area">
+         <span class="username">{{ (auth.currentUser$ | async)?.nom }} {{ (auth.currentUser$ | async)?.prenom }}</span>
+         <span *ngIf="auth.isAdmin()" class="admin-badge">Admin</span>
+         <button class="logout-btn" (click)="logout()" aria-label="Déconnexion">Se déconnecter</button>
+       </span>
+       <ng-template #loggedout>
+         <a class="small" routerLink="/login">Se connecter</a>
+         <a class="small" routerLink="/register">S'inscrire</a>
+       </ng-template>
+     </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" [class.open]="menuOpen" (click)="$event.stopPropagation()">
+      <button class="close-toggle" aria-label="Fermer le menu" (click)="toggleMenu()">✕</button>
+      <nav>
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+        <a routerLink="/listes" routerLinkActive="active">Listes</a>
+        <a *ngIf="auth.isAdmin()" routerLink="/produits" routerLinkActive="active">Produits</a>
+        <a *ngIf="auth.isAdmin()" routerLink="/utilisateurs" routerLinkActive="active">Utilisateurs</a>
+        <a *ngIf="auth.isAdmin()" routerLink="/categories" routerLinkActive="active">Categories</a>
+        <a *ngIf="auth.isAdmin()" routerLink="/magasins" routerLinkActive="active">Magasins</a>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <footer class="footer">© 2026 Gestion Courses — Prototype</footer>
+</div>
